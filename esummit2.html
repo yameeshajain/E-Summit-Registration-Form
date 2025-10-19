@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E‑Summit 2025</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600&display=swap');
+    
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #e0f7fa;
+      background: #0b0f1f;
+      background-image: url('https://www.transparenttextures.com/patterns/dark-mosaic.png');
+      background-size: cover;
+      background-blend-mode: overlay;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 2.5em;
+      color: #00ffff;
+      text-shadow: 0 0 8px #00ffff, 0 0 20px rgba(0,255,255,0.6);
+    }
+
+    .description {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      color: #b2ebf2;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 480px;
+      margin: 40px auto;
+      background: rgba(10, 14, 25, 0.85);
+      border: 1px solid #00ffff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    label {
+      color: #81d4fa;
+      font-weight: 600;
+    }
+    input, select {
+      padding: 10px;
+      border: 1px solid #81d4fa;
+      border-radius: 6px;
+      background: #112233;
+      color: #e0f7fa;
+      font-size: 1em;
+    }
+    input::placeholder {
+      color: #80deea;
+    }
+
+    button {
+      padding: 14px;
+      background: #00ffff;
+      color: #0b0f1f;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 0.9em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: #33ffff;
+      transform: scale(1.05);
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1em;
+      color: #00ffdd;
+      display: none;
+      text-shadow: 0 0 10px #00ffdd;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px;
+      color: #80deea;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to E‑Summit 2025</h1>
+  </header>
+
+  <div class="description">
+    <p>E-Summit, hosted by the Entrepreneurship Cell of SPIT, is a grand celebration of innovation, leadership, and startup culture. It serves as a vibrant platform for budding entrepreneurs, investors, and students to connect, collaborate, and turn ideas into impactful ventures. Experience insightful panel discussions, engaging workshops, and thrilling competitions designed to ignite your entrepreneurial spirit!</p>
+  </div>
+
+  <div class="container" id="registration-section">
+    <h2 style="font-family: 'Press Start 2P'; color: #00ffff; text-align: center; margin-bottom: 15px;">Register NOW!</h2>
+    <form id="registration-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your Name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="college">College</label>
+      <input type="text" id="college" name="college" placeholder="Your College" required />
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" name="contact" placeholder="1234567890" pattern="[0-9]{10}" required />
+
+      <label for="branch">Branch</label>
+      <select id="branch" name="branch" required>
+        <option value="">-- Select Branch --</option>
+        <option value="CSE">Computer Science</option>
+        <option value="CE">Computer Engineering</option>
+        <option value="ECE">Electronics & Telecommunication Engineering</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+    <div class="message" id="success-message">
+      <p id="message-text"></p>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 SPIT E‑Cell. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('registration-form');
+    const message = document.getElementById('success-message');
+    const messageText = document.getElementById('message-text');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+
+      const name = document.getElementById('name').value;
+      messageText.textContent = `Welcome onboard, ${name}! Your registration is confirmed.`;
+      message.style.display = 'block';
+
+      form.reset();
+
+      setTimeout(() => {
+        message.style.opacity = '0';
+        setTimeout(() => {
+          message.style.display = 'none';
+          message.style.opacity = '1';
+          btn.disabled = false;
+        }, 600);
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
